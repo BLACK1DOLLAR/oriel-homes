@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Oriel homes</title>
+<meta name="description" content="Oriel is a concept website for a Lagos estate agency that sells homes by the light they get. Drag through the day and watch a house go from sunrise to night.">
+<meta property="og:title" content="Oriel homes"><meta property="og:description" content="Oriel is a concept website for a Lagos estate agency that sells homes by the light they get. Drag through the day and watch a house go from sunrise to night."><meta property="og:type" content="website">
+<meta name="theme-color" content="#1b2022">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23b9322a'/%3E%3Cpath d='M9 26V13a7 7 0 0 1 14 0v13zM16 6v20M9 16h14' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700&family=Funnel+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#15191b);--ink:light-dark(#1e2426,#f1f1ee);--soft:light-dark(#596164,#a9b1b3);--line:light-dark(#cfd1cf,#3a4245);--tint:light-dark(#e3e4e1,#1e2427);--char:#1b2022;--stone:#2a3033;--door:#b9322a;--glow:#ffc86a;--out:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 "Funnel Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.price,.logo,output{font-family:"Funnel Display","Funnel Sans",system-ui,sans-serif;font-weight:500;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}h3{font-size:23px}p{margin:0;max-width:60ch}
+a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--door);outline-offset:3px}
+.band,nav,.say,.dock{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,8vw,112px)}
+.in{max-width:1240px;margin:auto}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 24px;border-radius:4px;background:var(--door);color:#fff;font-weight:600;text-decoration:none;transition:color .35s}
+.btn::before{content:"";position:absolute;inset:-1px;z-index:-1;background:#fff;transform:translateY(102%);transition:transform .45s var(--out)}
+.btn::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg;transition:translate .35s var(--out)}
+.btn:active{scale:.98}
+@media(hover:hover){.btn:hover{color:#1b2022}.btn:hover::before{transform:none}.btn:hover::after{translate:5px 0}}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--char);z-index:9}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;height:68px;margin-bottom:-68px;display:grid;align-items:center;color:#fff;transition:background .35s,color .35s}
+nav.solid{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+nav .in{display:flex;align-items:center;gap:30px;width:100%}
+.logo{display:flex;align-items:center;gap:11px;font-size:26px;text-decoration:none;margin-right:auto}
+.logo svg{width:22px;height:32px;fill:none;stroke:currentColor;stroke-width:2.5}
+nav a:not(.logo,.btn){text-decoration:none;font-weight:500;padding-block:10px;background:linear-gradient(currentColor,currentColor) 100% 80%/0 1.5px no-repeat;transition:background-size .4s var(--out)}
+nav a:not(.logo,.btn):hover{background-position:0 80%;background-size:100% 1.5px}
+nav .btn{min-height:44px;padding-inline:18px}
+.menu{display:none;position:relative}.menu summary{list-style:none;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}.menu summary::-webkit-details-marker{display:none}
+.menu summary::before{content:"";width:22px;height:9px;border:solid currentColor;border-width:2px 0}
+.menu div{position:absolute;right:0;top:54px;width:200px;background:var(--bg);color:var(--ink);border-radius:4px;padding:8px 18px;display:grid;box-shadow:0 12px 40px #0005}
+
+/* hero */
+.hero{position:relative;height:clamp(640px,100svh,940px);overflow:hidden;color:#fff;background:var(--char);display:flex;flex-direction:column;justify-content:space-between}
+.view{position:absolute;inset:0;isolation:isolate}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 58%;opacity:0;will-change:opacity}
+.view::after{content:"";position:absolute;inset:0;z-index:5;background:linear-gradient(90deg,#14181a9e,#14181a73 24%,#14181a00 50%),linear-gradient(0deg,#14181af2,#14181a99 17%,#14181a00 38%),linear-gradient(#14181a80,#14181a00 16%)}
+.say{position:relative;padding-top:clamp(104px,18vh,190px);width:100%;max-width:1380px;margin-inline:auto}
+.hero h1{font-size:clamp(42px,min(5.6vw,11svh),84px);max-width:9.5ch;line-height:.98;letter-spacing:-.045em}
+.say{text-shadow:0 1px 22px #14181a80}.hero p{margin-top:18px;max-width:30ch;font-size:clamp(17px,1.4vw,20px)}
+
+/* hours */
+.dock{position:relative;padding-bottom:18px}
+.bar{display:flex;align-items:center;gap:18px}
+.bar button{min-height:44px}
+#play{width:44px;border:1.5px solid #ffffff80;border-radius:50%;display:grid;place-items:center;transition:background .3s,color .3s}
+#play svg{width:16px;height:16px;fill:currentColor}
+#clock{font-size:34px;font-variant-numeric:tabular-nums;min-width:2.7em}
+#says{font-weight:400;margin-right:auto}
+.pre{display:flex;gap:24px}
+.pre button{padding:0;opacity:.72;background:linear-gradient(var(--glow),var(--glow)) 50% 88%/0 2px no-repeat;transition:opacity .3s,background-size .4s var(--out)}
+.pre button:hover{opacity:1}.pre button[aria-pressed=true]{opacity:1;background-size:100% 2px}
+.rule{position:relative;height:84px;margin-top:6px;touch-action:pan-y;border-radius:4px}
+.rule canvas{position:absolute;left:0;top:0;width:100%;height:60px}
+.rule span{position:absolute;top:61px;translate:-50% 0;font-size:14px;opacity:.8;font-variant-numeric:tabular-nums}
+.rule:focus-within:has(:focus-visible){outline:2px solid #fff;outline-offset:4px}
+#t1{position:absolute;left:-22px;top:0;width:calc(100% + 44px);height:84px;opacity:0;cursor:ew-resize}
+#t1::-webkit-slider-thumb{width:44px;height:84px}#t1::-moz-range-thumb{width:44px;height:84px;border:0}
+
+input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:0;cursor:grab}
+.sl::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--on,var(--ink)) var(--p,50%),var(--line) 0)}
+.sl::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--on,var(--ink)) var(--p,50%),var(--line) 0)}
+.sl::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:var(--on,var(--ink));box-shadow:0 0 0 0 color-mix(in srgb,var(--on,var(--ink)) 18%,transparent);transition:box-shadow .3s var(--out)}
+.sl::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--on,var(--ink))}
+.sl:hover::-webkit-slider-thumb{box-shadow:0 0 0 9px color-mix(in srgb,var(--on,var(--ink)) 18%,transparent)}.sl:active{cursor:grabbing}.sl:active::-webkit-slider-thumb{box-shadow:0 0 0 14px color-mix(in srgb,var(--on,var(--ink)) 18%,transparent)}
+
+/* homes */
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:end;margin-bottom:28px}
+.top p{color:var(--soft)}
+.find{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:28px;align-items:end;margin-bottom:38px}
+label{display:grid;gap:4px;font-weight:500;font-size:15px}
+select,input[type=text],input[type=tel]{appearance:none;height:50px;width:100%;border:0;border-bottom:1.5px solid var(--line);border-radius:0;background:none;padding:0 2px;font-weight:400;font-size:18px;transition:border-color .3s}
+select{padding-right:26px;cursor:pointer;background:linear-gradient(45deg,transparent 50%,currentColor 50%) calc(100% - 9px) 55%/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 50%) calc(100% - 3px) 55%/6px 6px no-repeat}
+select:hover,input:hover{border-color:var(--ink)}option{background:var(--bg);color:var(--ink)}
+.find output{font:500 16px/50px "Funnel Sans",sans-serif;letter-spacing:0;white-space:nowrap}
+.homes{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:44px 24px}
+.home{grid-column:span 4}.home.w{grid-column:span 8}
+.wrap{position:relative;overflow:hidden;border-radius:4px}
+.pic{position:relative;height:360px;overflow:hidden;display:block;width:100%;padding:0}
+.pic img{width:100%;height:100%;display:block;object-fit:cover;transition:scale 1.1s var(--out)}
+.peek{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border-radius:50%;background:#fff;color:#1b2022;display:grid;place-items:center;font-weight:600;font-size:16px;pointer-events:none;scale:0;transition:scale .4s var(--out)}
+.home h3{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:3px;transition:background-size .5s var(--out)}
+@media(hover:hover){.home:hover .pic img{scale:1.045}.home:hover h3{background-size:100% 1.5px}.pic:hover~.peek.on{scale:1}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.homes .pic img{height:112%;animation:glide linear both;animation-timeline:view()}}}
+@keyframes glide{from{translate:0 -10%}to{translate:0 0}}
+.save{position:absolute;z-index:1;top:12px;right:12px;width:44px;height:44px;border-radius:4px;background:#fff;display:grid;place-items:center;color:#1b2022}
+.save svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;transition:scale .35s var(--out)}
+.save:hover svg{scale:1.15}.save[aria-pressed=true] svg{fill:var(--door);stroke:var(--door)}
+.row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-top:16px}
+.price{font-size:23px;white-space:nowrap}
+.facts{color:var(--soft);margin:3px 0 16px}
+.hrs{height:4px;background:var(--line);position:relative}
+.hrs i{position:absolute;inset-block:0;background:light-dark(#e39a23,var(--glow))}
+.home small,.note{font-size:14px;color:var(--soft);display:block;margin-top:9px}
+.none{grid-column:1/-1;padding:56px 24px;background:var(--tint);border-radius:4px;text-align:center}.none .btn{margin-top:18px}
+
+/* plan */
+.light{background:var(--stone);color:#f1f1ee;--line:#5b6467;--on:var(--glow)}
+.light .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.light p{margin-top:18px;color:#cdd2d2}
+.light output{display:block;font-size:clamp(64px,9vw,112px);letter-spacing:-.06em;margin-top:28px;font-variant-numeric:tabular-nums}
+.light .now{color:var(--glow);min-height:3.1em}
+.plan svg{width:100%;height:auto;display:block}
+.plan text{font:500 17px "Funnel Sans",sans-serif;fill:#f1f1ee}.plan .card{font-size:16px;fill:#cdd2d2}
+
+/* cost */
+.cost .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:stretch}
+.cost label{margin-top:22px;font-size:16px}.cost label span{display:flex;justify-content:space-between;gap:12px}.cost label b{font-weight:600}
+.sum{background:var(--door);color:#fff;border-radius:4px;padding:clamp(24px,4vw,44px);display:flex;flex-direction:column}
+.sum output{font-size:clamp(42px,6vw,76px);letter-spacing:-.05em;margin:8px 0 26px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.split{display:flex;gap:3px;height:56px;margin-top:auto}
+.split i{transition:width .5s var(--out)}.split i:nth-child(1){background:#1b2022}.split i:nth-child(2){background:#fff}.split i:nth-child(3){background:var(--glow)}
+.key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px;font-size:15px}.key b{display:block;font-size:18px}
+
+/* sell */
+.sell{background:var(--tint)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:40px 0 0;padding:0;list-style:none}
+.shot{height:280px;border-radius:4px;margin-bottom:18px;overflow:hidden;display:flex;background-repeat:no-repeat}
+.shot i{flex:1;background-size:cover;transition:flex .7s var(--out)}
+.strips i{background-size:auto 128%;background-position:70% 50%}
+@media(hover:hover){.strips i:hover{flex:4}}
+.steps p{color:var(--soft);margin-top:8px}
+
+/* book */
+.book{position:relative;isolation:isolate;color:#f1f1ee;color-scheme:dark;--ink:#f1f1ee;--bg:#1b2022;--line:#7b8588;--soft:#d3d8d8;background:var(--char)}
+.book>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 60%;z-index:-2}
+.book::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#14181a73,#14181a40 45%,#14181a99)}
+.book .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.book h2,.book .lead{text-shadow:0 1px 18px #14181a}
+.book .lead{margin-top:18px}
+form,.done{background:#1b2022f2;border-radius:4px;padding:clamp(20px,3vw,38px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+fieldset{border:0;padding:0;margin:0;grid-column:1/-1}legend{font-weight:500;font-size:15px;margin-bottom:10px;padding:0}
+.full{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:block;position:relative}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.chips span{display:grid;place-items:center;min-height:46px;padding:0 15px;border-radius:4px;border:1.5px solid #566064;font-size:16px;transition:background .3s,color .3s,border-color .3s}
+.chips label:hover span{border-color:#fff}
+.chips input:checked+span{background:#f1f1ee;color:#1b2022;border-color:#f1f1ee}
+.chips input:focus-visible+span{outline:3px solid var(--glow);outline-offset:3px}
+.chips .best::after{content:"Best light";display:block;text-align:center;font-size:13px;color:var(--glow);margin-top:4px}
+.done h3{font-size:32px}.done p{margin-top:16px;color:var(--soft)}
+footer{background:var(--char);color:#f1f1ee;overflow:hidden}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 36px;justify-content:space-between;padding-top:32px}
+footer .big{font:500 clamp(110px,31vw,460px)/.72 "Funnel Display",sans-serif;letter-spacing:-.07em;color:#f1f1ee;text-align:center;margin-top:56px;margin-bottom:-.06em;user-select:none}
+footer .band{padding-block:0}
+
+dialog{border:0;padding:0;border-radius:4px;background:var(--bg);color:var(--ink);width:min(920px,calc(100vw - 32px));max-height:88vh;overflow:auto}
+dialog::backdrop{background:#14181ad9}
+dialog .pic{height:min(330px,34vh)}
+dialog .b{padding:clamp(20px,4vw,36px)}
+dialog .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:4px;background:#fff;color:#1b2022;font-size:24px;z-index:1}
+.rooms{margin:22px 0 26px;display:grid;gap:12px}.rooms div:not(.hrs){display:grid;grid-template-columns:120px minmax(0,1fr) 110px;gap:14px;align-items:center;font-size:16px}.rooms span:last-child{text-align:right;color:var(--soft)}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-group(shot){overflow:hidden;z-index:2}::view-transition-old(shot),::view-transition-new(shot){height:100%;width:100%;object-fit:cover}::view-transition-new(shot){animation:none}::view-transition-old(shot){display:none}
+@media(max-width:900px){.home,.home.w{grid-column:span 6}nav .in>a:not(.logo,.btn){display:none}.menu{display:block}nav .in{gap:10px}.light .in,.cost .in,.book .in{grid-template-columns:minmax(0,1fr)}.find{grid-template-columns:1fr 1fr}#says{flex:1}.bar{flex-wrap:wrap}.pre{width:100%;justify-content:space-between}.rule{margin-top:10px}}
+@media(max-width:820px){.hero{height:max(740px,100svh);max-height:1000px;justify-content:flex-end}.view{bottom:auto;height:calc(100% - 372px)}.view img{object-position:74% 50%}.view::after{background:linear-gradient(0deg,#1b2022,#1b202200 30%),linear-gradient(#14181a99,#14181a00 26%)}.say{padding-top:0;padding-bottom:16px}.hero h1{max-width:none;font-size:clamp(36px,6.5vw,52px)}.hero p{margin-top:10px;max-width:none}}
+@media(max-width:600px){.plan text,.plan .card{font-size:25px}.home,.home.w{grid-column:1/-1}.pic{height:290px}.steps{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.rooms div:not(.hrs){grid-template-columns:92px minmax(0,1fr) 92px;gap:10px}.key{font-size:14px}#clock{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="in">
+  <a class="logo" href="#top"><svg viewBox="0 0 24 34" aria-hidden="true"><path d="M1.500 32.500V12a10.500 10.500 0 0 1 21 0v20.500zM12 2v30M2 17h20"/></svg>Oriel</a>
+  <a href="#homes">Homes</a><a href="#light">Light reading</a><a href="#cost">Costs</a><a href="#sell">Sell</a>
+  <a class="btn" href="#book">Book a viewing</a>
+  <details class="menu" id="menu"><summary aria-label="Menu"></summary><div><a href="#homes">Homes</a><a href="#light">Light reading</a><a href="#cost">Costs</a><a href="#sell">Sell</a></div></details>
+</div></nav>
+
+<header class="hero" id="top">
+<div class="view" id="view" role="img" aria-label="A white two-storey duplex in Lagos with a pool and palms, lit by the time of day you choose"><img src="web/house-night.webp" alt=""><img src="web/house-dawn.webp" alt=""><img src="web/house-sunrise.webp" alt=""><img src="web/house-day.webp" alt=""><img src="web/house-sunset.webp" alt="" style=opacity:1><img src="web/house-dusk.webp" alt=""></div>
+<div class="say"><h1>See the house at every hour</h1><p>Oriel finds homes in Lagos by the light they get. Drag through the day and watch.</p></div>
+<div class="dock"><div class="in">
+  <div class="bar"><button id="play" aria-label="Play the whole day"><svg viewBox="0 0 22 22"><path id="pp" d="M5 2l15 9-15 9z"/></svg></button><output id="clock" for="t1"></output><span id="says"></span>
+  <div class="pre" id="pre"><button data-t="6.8">Sunrise</button><button data-t="12.5">Midday</button><button data-t="18">Sunset</button><button data-t="21">Night</button></div></div>
+  <div class="rule" id="rule"><canvas id="ticks"></canvas><input id="t1" type="range" min="5" max="23" step=".05" value="18" aria-label="Time of day"></div>
+</div></div>
+</header>
+
+<main>
+<section class="band" id="homes"><div class="in">
+  <div class="top"><h2>Homes, and when the sun visits</h2><p>The bar under each home runs from 6:00 to 19:00. The bright part is direct sun in the living room.</p></div>
+  <div class="find">
+    <label for="fa">Area<select id="fa"><option value="">All of Lagos</option></select></label>
+    <label for="fl">Living room light<select id="fl"><option value="">Any time of day</option><option value="am">Morning sun</option><option value="pm">Evening sun</option></select></label>
+    <label for="fb">Budget<select id="fb"><option value="9999">Any budget</option><option value="200">Up to ₦200m</option><option value="450">Up to ₦450m</option><option value="800">Up to ₦800m</option></select></label>
+    <output id="n" aria-live="polite"></output>
+  </div>
+  <div class="homes" id="list"></div>
+  <small class="note" style="margin-top:28px">Oriel is a design concept. The homes, prices and light hours are samples, and the pictures were made with AI.</small>
+</div></section>
+
+<section class="band light" id="light"><div class="in">
+  <div><h2>Follow the sun through the rooms</h2>
+  <p>Lagos sits close to the equator, so the sun climbs almost straight up in the east and drops in the west. Which way a room faces decides when it glows, and when it overheats.</p>
+  <output id="clock2" for="t2"></output><p class="now" id="now" style="margin-top:6px"></p>
+  <input class="sl" id="t2" type="range" min="5" max="23" step=".05" value="17.8" aria-label="Time of day for the floor plan"></div>
+  <div class="plan"><svg id="plan" viewBox="0 0 720 540" role="img" aria-label="Floor plan with sunlight entering from east and west windows"></svg></div>
+</div></section>
+
+<section class="band cost" id="cost"><div class="in">
+  <div><h2>What a month would cost</h2>
+    <label for="c1"><span>Home price <b id="v1"></b></span><input class="sl" id="c1" type="range" min="50" max="1200" step="5" value="285"></label>
+    <label for="c2"><span>Deposit <b id="v2"></b></span><input class="sl" id="c2" type="range" min="10" max="80" step="5" value="40"></label>
+    <label for="c3"><span>Interest a year <b id="v3"></b></span><input class="sl" id="c3" type="range" min="5" max="30" step=".5" value="18"></label>
+    <label for="c4"><span>Years to repay <b id="v4"></b></span><input class="sl" id="c4" type="range" min="3" max="25" step="1" value="15"></label>
+  </div>
+  <div class="sum"><h3>Monthly repayment</h3><output id="mo" aria-live="polite"></output>
+    <div class="split" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="key"><span>Deposit<b id="k1"></b></span><span>Loan<b id="k2"></b></span><span>Interest<b id="k3"></b></span></div>
+    <small class="note" style="color:inherit;margin-top:18px">An estimate, not an offer. Legal fees, agency fees and taxes come on top. Ask a lender for a real rate.</small></div>
+</div></section>
+
+<section class="band sell" id="sell"><div class="in">
+  <div class="top"><h2>Selling? We show your home at its best hour</h2><a class="btn" href="#book">Get a light reading</a></div>
+  <ol class="steps">
+    <li><div class="shot strips" aria-hidden="true"><i style="background-image:url(web/house-sunrise.webp)"></i><i style="background-image:url(web/house-day.webp)"></i><i style="background-image:url(web/house-sunset.webp)"></i><i style="background-image:url(web/house-dusk.webp)"></i><i style="background-image:url(web/house-night.webp)"></i></div><h3>We read the light</h3><p>One visit to note which rooms get sun, from which side and for how long.</p></li>
+    <li><div class="shot" aria-hidden="true" style="background-image:url(web/house-sunset.webp);background-size:250% auto;background-position:84% 38%"></div><h3>We photograph at the right hour</h3><p>Each room is shot when it looks its best, never all at midday.</p></li>
+    <li><div class="shot" aria-hidden="true" style="background-image:url(web/house-night.webp);background-size:290% auto;background-position:72% 84%"></div><h3>We open the door on time</h3><p>Viewings are booked for the hour when buyers will see the home glow.</p></li>
+  </ol>
+</div></section>
+
+<section class="band book" id="book"><img src="web/house-night.webp" alt="" loading="lazy"><div class="in">
+  <div><h2>Come and stand in the light</h2><p class="lead">Choose a home and we suggest the hour when its living room has direct sun. Bring shoes you can slip off.</p></div>
+  <form id="form">
+    <label class="full" for="bh">Home<select id="bh"></select></label>
+    <fieldset><legend>Day</legend><div class="chips" id="days"></div></fieldset>
+    <fieldset><legend>Time</legend><div class="chips" id="slots"></div></fieldset>
+    <label for="bn">Your name<input id="bn" type="text" autocomplete="name" required></label>
+    <label for="bp">Phone<input id="bp" type="tel" autocomplete="tel" required></label>
+    <button class="btn full">Plan this viewing</button>
+  </form>
+  <div class="done" id="done" hidden tabindex="-1"><h3></h3><p></p><button class="btn" style="margin-top:22px" id="again">Change it</button></div>
+</div></section>
+</main>
+
+<footer><div class="band"><div class="in"><span>Oriel, a concept estate agency for Lagos</span><span>555 0142 (sample number)</span><span>Designed by <b>BD Coded</b></span><a href="#top">Back to the top</a></div></div><div class="big" aria-hidden="true">Oriel</div></footer>
+<dialog id="dlg" aria-labelledby="dh"></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hm=t=>{const m=Math.round(t*60/5)*5;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+/* ---- time of day ---- */
+const ROOMS=[ // name, x,y,w,h, windows side, label
+{n:'Kitchen',x:420,y:60,w:240,h:170,s:'E'},{n:'Main bedroom',x:420,y:230,w:240,h:210,s:'E'},
+{n:'Living room',x:60,y:60,w:260,h:230,s:'W'},{n:'Study',x:60,y:290,w:260,h:150,s:'W'},{n:'Hall',x:320,y:60,w:100,h:380,s:''}];
+const sunny=(r,t)=>r.s=='E'?t>6.6&&t<11.6:r.s=='W'?t>13.2&&t<18.7:false;
+const IMG=$$('#view img'),SEQ=[[0,0],[5.1,0],[5.9,1],[6.6,2],[7.3,2],[9.4,3],[15.2,3],[17.6,4],[18.4,4],[19.2,5],[20.2,0],[24,0]]; // hour, picture
+const C=$('#ticks'),X=C.getContext('2d');let CW=0,planOn=false,was={};
+[6,9,12,15,18,21].forEach(h=>{const s=document.createElement('span');s.textContent=h+':00';s.style.left=(h-5)/18*100+'%';$('#rule').insertBefore(s,$('#t1'))});
+function ticks(t){ // the ruler: marks rise around the hour you hold
+  const x0=(t-5)/18*CW,n=CW<600?54:108,g=CW<600?24:40;X.clearRect(0,0,CW,60);X.lineCap='round';
+  for(let i=0;i<=n;i++){const x=1+i/n*(CW-2),hr=i%(n/18)==0,d=(x-x0)/g,b=Math.exp(-d*d),h=(hr?15:8)+b*24;
+    X.strokeStyle=b>.25?`rgba(255,200,106,${.45+b*.55})`:x<x0?'rgba(255,255,255,.95)':'rgba(255,255,255,.5)';X.lineWidth=hr?2:1.25;X.beginPath();X.moveTo(x,58);X.lineTo(x,58-h);X.stroke()}
+  X.strokeStyle='#fff';X.lineWidth=2.5;X.beginPath();X.moveTo(x0,58);X.lineTo(x0,13);X.stroke();X.fillStyle='#fff';X.beginPath();X.arc(x0,9,7,0,7);X.fill()}
+const put=(k,el,v)=>{if(was[k]!==v)el.textContent=was[k]=v};
+function draw(t){
+  let k=0;while(k<SEQ.length-2&&t>=SEQ[k+1][0])k++;
+  const u=SEQ[k][1],v=SEQ[k+1][1],x=cl((t-SEQ[k][0])/(SEQ[k+1][0]-SEQ[k][0])),f=x*x*(3-2*x);
+  IMG.forEach((e,n)=>{const o=n==u?1:n==v?f:.002,z=n==v&&u!=v?2:n==u?1:0;if(e._o!==o)e.style.opacity=e._o=o;if(e._z!==z)e.style.zIndex=e._z=z});
+  ticks(t);put('c',$('#clock'),hm(t));
+  put('s',$('#says'),t<5.7?'Before sunrise, the city is quiet':t<9?'First light on the front door':t<12?'Bright kitchen, cool living room':t<14.5?'Overhead sun, the balcony gives shade':t<17?'Light moves into the living room':t<18.8?'Golden hour on the balcony':t<20?'Lamps on, pool still warm':'Evening in, windows glowing');
+  $$('#pre button').forEach(b=>{const on=String(Math.abs(b.dataset.t-t)<.3);if(b._p!==on)b.setAttribute('aria-pressed',b._p=on)});
+  if(planOn)plan(t);
+}
+function plan(t){
+  const alt=cl(Math.sin(cl((t-6.2)/12.7)*Math.PI),.02),len=cl(70/Math.tan(Math.max(.16,alt*1.45)),26,330),dark=t<6.2||t>18.9;
+  $('#clock2').textContent=hm(t);$('#t2').style.setProperty('--p',(t-5)/18*100+'%');
+  let h=`<defs>${ROOMS.map((r,i)=>`<clipPath id="r${i}"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/></clipPath>`).join('')}</defs><rect x="48" y="48" width="624" height="404" rx="2" fill="#f1f1ee"/>`;
+  ROOMS.forEach((r,i)=>{const on=sunny(r,t);h+=`<rect x="${r.x+4}" y="${r.y+4}" width="${r.w-8}" height="${r.h-8}" fill="${dark?'#5a4c35':on?'#454d50':'#394144'}"/>`;
+    if(r.s){const e=r.s=='E',wx=e?r.x+r.w:r.x,wy=r.y+r.h*.24,wh=r.h*.52,d=e?-1:1;
+      if(on)h+=`<path clip-path="url(#r${i})" d="M${wx} ${wy}V${wy+wh}L${wx+d*len} ${wy+wh+18}V${wy+18}z" fill="#ffc86a" opacity=".92"/>`;
+      h+=`<rect x="${e?wx-3:wx-9}" y="${wy}" width="12" height="${wh}" fill="${on?'#ffc86a':'#6fa9b4'}"/>`}});
+  h+=`<g fill="none" stroke="#f1f1ee" stroke-width="2" opacity=".5"><rect x="200" y="100" width="84" height="120" rx="14"/><path d="M226 102v116"/><rect x="100" y="345" width="52" height="68" rx="5"/><rect x="448" y="76" width="130" height="34" rx="4"/><circle cx="476" cy="93" r="9"/><circle cx="504" cy="93" r="9"/><rect x="440" y="290" width="104" height="116" rx="10"/><path d="M468 290v116"/></g>`;
+  const lab={Kitchen:[530,160],'Main bedroom':[530,262],'Living room':[140,90],Study:[190,322],Hall:[370,255]};
+  ROOMS.forEach(r=>h+=`<text x="${lab[r.n][0]}" y="${lab[r.n][1]}" text-anchor="middle">${r.n}</text>`);
+  h+=`<path d="M320 452v-10h100v10z" fill="#d4433a"/><text class="card" x="370" y="480" text-anchor="middle">Front door</text><text class="card" x="24" y="258" text-anchor="middle" transform="rotate(-90 24 258)">West</text><text class="card" x="698" y="258" text-anchor="middle" transform="rotate(90 698 258)">East</text>`;
+  const q=cl((t-6.2)/12.7);h+=`<path d="M70 520H650" stroke="#8d9799" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>`+(dark?'':`<circle cx="${650-q*580}" cy="520" r="15" fill="#ffc86a"/>`);
+  $('#plan').innerHTML=h;
+  const on=ROOMS.filter(r=>sunny(r,t)).map(r=>r.n.toLowerCase());
+  $('#now').textContent=dark?'The sun is down. Every room is on lamps.':on.length?`Direct sun in the ${on.join(' and the ')}.`:'The sun is overhead. No room gets it directly.';
+}
+let T=18,S=18,tw=null,raf=0,last=0; // T is where the hour is going, S is what is on screen
+const PLAY='M5 2l15 9-15 9z',PAUSE='M4 2h5v18H4zM13 2h5v18h-5z';
+const face=on=>{$('#pp').setAttribute('d',on?PAUSE:PLAY);$('#play').setAttribute('aria-label',on?'Pause':'Play the whole day')};
+function tick(n){const dt=last?Math.min(60,n-last):16;last=n;
+  if(tw){tw.s??=n;const p=cl((n-tw.s)/tw.ms),e=tw.line?p:p<.5?4*p*p*p:1-(2-2*p)**3/2;S=T=tw.a+(tw.b-tw.a)*e;if(p>=1){tw=null;face(false)}}
+  else{S+=(T-S)*(1-Math.exp(-dt/85));if(Math.abs(T-S)<.004)S=T}
+  $('#t1').value=$('#t2').value=T;draw(S);
+  if(tw||S!==T)raf=requestAnimationFrame(tick);else raf=last=0}
+const wake=()=>{raf||=requestAnimationFrame(tick)};
+const glide=(b,ms,line)=>{if(calm){T=S=b;return wake()}tw={a:S,b,ms,line};wake()};
+$('#play').onclick=()=>{if(tw){tw=null;T=S;return face(false)}if(S>22.5)S=T=5;glide(23,(23-S)*700,true);face(true)};
+$('#pre').onclick=e=>{const b=e.target.closest('button');if(b){face(false);glide(+b.dataset.t,Math.max(900,Math.abs(b.dataset.t-S)*260))}};
+['#t1','#t2'].forEach(s=>$(s).oninput=e=>{tw=null;face(false);T=+e.target.value;if(calm)S=T;wake()});
+const ruleRo=new ResizeObserver(()=>{CW=$('#rule').clientWidth;const d=Math.min(2,devicePixelRatio||1);C.width=CW*d;C.height=60*d;X.setTransform(d,0,0,d,0,0);draw(S)});ruleRo.observe($('#rule'));
+const planIo=new IntersectionObserver(e=>{planOn=e[0].isIntersecting;if(planOn)plan(S)},{rootMargin:'200px'});planIo.observe($('#light'));
+const navIo=new IntersectionObserver(e=>$('#nav').classList.toggle('solid',!e[0].isIntersecting),{rootMargin:'-70px 0px 0px'});navIo.observe($('#top'));
+$('#menu').onclick=e=>{if(e.target.closest('a'))$('#menu').open=false};
+
+/* ---- homes ---- */
+const H=[
+{n:'Arch House',a:'Ikoyi',p:920,b:5,ba:6,m:540,s:[14,18.5],k:'villa',d:'Two storeys folded around a pool, with one tall arched window that catches the whole sunset.',r:[['Living room',14,18.5],['Kitchen',7,11],['Main bedroom',7,10.5]]},
+{n:'Lagoon Tower 7B',a:'Victoria Island',p:430,b:3,ba:3,m:185,s:[7,11.5],k:'tower',d:'A corner flat on the seventh floor. Breakfast in full sun, shade by lunch.',r:[['Living room',7,11.5],['Kitchen',7,10],['Main bedroom',14,18]]},
+{n:'Mango Terrace',a:'Yaba',p:165,b:3,ba:2,m:140,s:[13.5,17],k:'terrace',d:'One of four terrace houses behind a shared gate, with a mango tree that filters the afternoon.',r:[['Living room',13.5,17],['Kitchen',13.5,16],['Main bedroom',7,10]]},
+{n:'Courtyard No. 6',a:'Ikeja GRA',p:285,b:4,ba:4,m:310,s:[9,15],k:'court',d:'Every room opens on a planted courtyard, so the light comes from the middle of the house.',r:[['Living room',9,15],['Kitchen',8,12],['Main bedroom',14,17.5]]},
+{n:'Saltline Loft',a:'Lekki Phase 1',p:520,b:4,ba:4,m:360,s:[6.5,10.5],k:'loft',d:'A double-height room with a sawtooth roof that pulls in the morning.',r:[['Living room',6.5,10.5],['Kitchen',6.5,9.5],['Main bedroom',15,18.5]]},
+{n:'The Long Porch',a:'Lekki Phase 1',p:640,b:4,ba:5,m:420,s:[15,18.7],k:'porch',d:'A single storey with a porch the length of the house, made for the last two hours of the day.',r:[['Living room',15,18.7],['Kitchen',7,11],['Main bedroom',7,11]]}];
+const FILE={villa:'arch-house',tower:'lagoon-tower',terrace:'mango-terrace',court:'courtyard',loft:'saltline-loft',porch:'long-porch'},WIDE=['villa','court','porch'],art=h=>`<img src="web/${FILE[h.k]}.webp" alt="${h.n}, ${h.a}">`;
+const m=v=>'₦'+(v>=1000?(v/1000).toFixed(2).replace(/\.?0+$/,'')+'bn':(+v.toFixed(v<10?1:0)).toLocaleString('en')+'m');
+const bar=(a,b)=>`<div class="hrs"><i style="left:${(a-6)/13*100}%;width:${(b-a)/13*100}%"></i></div>`;
+const saved=new Set();
+const facts=h=>`${h.a}, ${h.b} bed, ${h.ba} bath, ${h.m} m²`;
+[...new Set(H.map(h=>h.a))].sort().forEach(a=>$('#fa').add(new Option(a,a)));
+function list(){
+  const a=$('#fa').value,l=$('#fl').value,b=+$('#fb').value,L=H.filter(h=>(!a||h.a==a)&&h.p<=b&&(!l||(l=='am'?h.s[0]<12:h.s[1]>16)));
+  $('#n').textContent=L.length+(L.length==1?' home':' homes');
+  const all=L.length==H.length;
+  $('#list').innerHTML=L.map((h,i)=>`<article class="home${all&&WIDE.includes(h.k)?' w':''}" data-h="${H.indexOf(h)}"><div class="wrap"><button class="pic" data-o="${H.indexOf(h)}" aria-label="Open ${h.n}">${art(h)}</button><i class="peek" aria-hidden="true" style="font-style:normal">View</i><button class="save" data-s="${H.indexOf(h)}" aria-pressed="${saved.has(h.n)}" aria-label="Save ${h.n}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.300 4.300 0 0 1 8-2 4.300 4.300 0 0 1 8 2c0 6-8 11-8 11z"/></svg></button></div><div class="row"><h3>${h.n}</h3><span class="price">${m(h.p)}</span></div><p class="facts">${facts(h)}</p>${bar(...h.s)}<small>Sun from ${hm(h.s[0])} to ${hm(h.s[1])}</small></article>`).join('')||`<div class="none"><h3>No home matches all three</h3><button class="btn" id="clr">Show every home</button></div>`;
+}
+const vt=(fn,end)=>{if(calm||!document.startViewTransition){fn();return end?.()}const v=document.startViewTransition(fn);v.finished.finally(()=>end?.())};
+const tag=on=>$$('.home').forEach(e=>e.style.viewTransitionName=on?'home-'+e.dataset.h:'');
+const sift=()=>{tag(1);vt(()=>{list();tag(1)},()=>tag(0))}; // cards slide to their new places
+['#fa','#fl','#fb'].forEach(s=>$(s).onchange=sift);
+if(matchMedia('(hover:hover)').matches)$('#list').addEventListener('pointermove',e=>{const w=e.target.closest('.wrap');if(w){const b=w.getBoundingClientRect(),k=w.querySelector('.peek');k.classList.add('on');k.style.transform=`translate(${e.clientX-b.left}px,${e.clientY-b.top}px)`}});
+$('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id=='clr'){$('#fa').value=$('#fl').value='';$('#fb').value='9999';sift()}
+  else if(b.dataset.s){const n=H[b.dataset.s].n,on=!saved.has(n);on?saved.add(n):saved.delete(n);b.setAttribute('aria-pressed',on)}
+  else open(+b.dataset.o,b)};
+const D=$('#dlg');
+let from=null;const nm=(e,n)=>{if(e)e.style.viewTransitionName=n};
+function open(i,img){const h=H[i];from=img;nm(img,'shot');vt(()=>{nm(img,'');D.innerHTML=`<button class="x" aria-label="Close">×</button><div class="pic">${art(h)}</div><div class="b"><div class="row" style="margin-top:0;flex-wrap:wrap"><h2 id="dh">${h.n}</h2><span class="price" style="font-size:30px">${m(h.p)}</span></div><p class="facts" style="margin-top:10px">${facts(h)}</p><p>${h.d}</p><div class="rooms">${h.r.map(r=>`<div><span>${r[0]}</span>${bar(r[1],r[2])}<span>${hm(r[1])} to ${hm(r[2])}</span></div>`).join('')}</div><button class="btn" data-b="${i}">Book a viewing</button></div>`;D.showModal();D.scrollTop=0;nm(D.querySelector('.pic'),'shot')},()=>nm(D.querySelector('.pic'),''))}
+const shut=()=>{const p=D.querySelector('.pic');nm(p,'shot');vt(()=>{nm(p,'');D.close();nm(from,'shot')},()=>nm(from,''))};
+D.addEventListener('cancel',e=>{e.preventDefault();shut()});
+D.onclick=e=>{const b=e.target.closest('[data-b]');if(b){$('#bh').value=b.dataset.b;slots();D.close();$('#book').scrollIntoView()}else if(e.target==D||e.target.closest('.x'))shut()};
+
+/* ---- costs ---- */
+function cost(){const[p,d,r,y]=['#c1','#c2','#c3','#c4'].map(s=>+$(s).value),dep=p*d/100,loan=p-dep,i=r/1200,n=y*12,mo=loan*i/(1-(1+i)**-n),int=mo*n-loan,all=dep+loan+int;
+  ['#c1','#c2','#c3','#c4'].forEach(s=>{const e=$(s);e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%')});
+  $('#v1').textContent=m(p);$('#v2').textContent=d+'%';$('#v3').textContent=r+'%';$('#v4').textContent=y;
+  $('#mo').textContent='₦'+(Math.round(mo*1e3)*1e3).toLocaleString('en');
+  $$('.split i').forEach((e,k)=>e.style.width=[dep,loan,int][k]/all*100+'%');$('#k1').textContent=m(dep);$('#k2').textContent=m(loan);$('#k3').textContent=m(int)}
+['#c1','#c2','#c3','#c4'].forEach(s=>$(s).oninput=cost);
+
+/* ---- booking ---- */
+H.forEach((h,i)=>$('#bh').add(new Option(`${h.n}, ${h.a}`,i)));
+const days=[];for(let d=new Date(),k=1;days.length<5;k++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+k);if(x.getDay())days.push(x)}
+const fmt=(x,o)=>x.toLocaleDateString('en-GB',o);
+$('#days').innerHTML=days.map((x,i)=>`<label for="d${i}"><input type="radio" name="day" id="d${i}" value="${i}"${i?'':' checked'}><span>${fmt(x,{weekday:'short',day:'numeric',month:'short'})}</span></label>`).join('');
+function slots(){const[a,b]=H[$('#bh').value].s,o=[8,10,12,14,16,17.5],mid=(a+b)/2,best=o.reduce((p,c)=>Math.abs(c-mid)<Math.abs(p-mid)?c:p);
+  $('#slots').innerHTML=o.map((t,i)=>`<label for="s${i}"${t==best?' class="best"':''}><input type="radio" name="slot" id="s${i}" value="${t}"${t==best?' checked':''}><span>${hm(t)}</span></label>`).join('')}
+$('#bh').onchange=slots;
+$('#form').onsubmit=e=>{e.preventDefault();const h=H[$('#bh').value],f=new FormData(e.target);
+  $('#done h3').textContent=`${h.n}, ${fmt(days[f.get('day')],{weekday:'long',day:'numeric',month:'long'})} at ${hm(+f.get('slot'))}`;
+  $('#done p').textContent=`That is the plan, ${$('#bn').value.trim()}. This is a concept site, so nothing was sent and no viewing is booked.`;
+  e.target.hidden=true;$('#done').hidden=false;$('#done').focus()};
+$('#again').onclick=()=>{$('#done').hidden=true;$('#form').hidden=false};
+list();cost();slots();plan(S);
+if(!calm)Promise.all(IMG.map(i=>i.decode().catch(()=>{}))).then(()=>{if(!tw&&S===18&&scrollY<200){S=T=12.5;glide(18,3800)}}); // wait for every picture, then play the afternoon
+}
+</script>
+</body>
+</html>
